@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meco's Aura — Scent, tuned to you</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1420;
+    --plum:#2a1c2c;
+    --plum-2:#33212f;
+    --gold:#c9a250;
+    --rose:#c98a8a;
+    --sage:#8a9c78;
+    --copper:#b56a3f;
+    --parchment:#f4ecE6;
+    --muted:#b7a6ad;
+    --hair:rgba(244,236,230,0.12);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; line-height:1.05;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:1.1rem clamp(1.25rem, 4vw, 3rem);
+    background:rgba(28,20,32,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hair);
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.35rem;
+    letter-spacing:0.01em;
+  }
+  .logo span{color:var(--gold); font-style:normal;}
+  nav ul{
+    list-style:none; display:flex; gap:2.1rem;
+    font-size:0.85rem; letter-spacing:0.03em;
+  }
+  nav ul li a{position:relative; padding-bottom:4px;}
+  nav ul li a::after{
+    content:''; position:absolute; left:0; bottom:0; height:1px; width:0;
+    background:var(--gold); transition:width 0.3s ease;
+  }
+  nav ul li a:hover::after{width:100%;}
+  .navRight{display:flex; align-items:center; gap:1.5rem;}
+  .cartBtn{
+    display:flex; align-items:center; gap:0.5rem;
+    font-family:'Space Mono', monospace; font-size:0.78rem;
+    border:1px solid var(--hair); padding:0.5rem 0.9rem; border-radius:100px;
+    transition:border-color 0.25s ease;
+  }
+  .cartBtn:hover{border-color:var(--gold);}
+  .cartCount{
+    background:var(--gold); color:var(--ink); font-weight:700;
+    width:1.15rem; height:1.15rem; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:0.68rem;
+  }
+  .navLinksMobile{display:none;}
+  @media (max-width:760px){
+    nav ul{display:none;}
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:88vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 4rem;
+    overflow:hidden;
+  }
+  .auraField{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+  }
+  .blob{
+    position:absolute; border-radius:50%;
+    filter:blur(70px);
+    opacity:0.55;
+    animation:drift 14s ease-in-out infinite;
+  }
+  .blob1{width:32vw; height:32vw; background:var(--rose); top:8%; left:8%; animation-delay:0s;}
+  .blob2{width:26vw; height:26vw; background:var(--gold); bottom:6%; right:10%; animation-delay:3s;}
+  .blob3{width:22vw; height:22vw; background:var(--sage); top:38%; right:28%; animation-delay:6s;}
+  @keyframes drift{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(3%, -4%) scale(1.08);}
+  }
+  .hero-inner{position:relative; z-index:1; max-width:780px;}
+  .hero h1{
+    font-size:clamp(2.8rem, 8vw, 5.6rem);
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{color:var(--gold); font-style:italic; font-weight:500;}
+  .hero p{
+    margin:1.5rem auto 2.4rem;
+    max-width:480px;
+    color:var(--muted);
+    font-size:1.05rem;
+    line-height:1.6;
+  }
+  .heroCtas{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    font-family:'Space Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.05em;
+    padding:0.95rem 1.9rem; border-radius:100px;
+    transition:all 0.3s ease;
+  }
+  .btn-primary{background:var(--gold); color:var(--ink); font-weight:700;}
+  .btn-primary:hover{background:var(--parchment); transform:translateY(-2px);}
+  .btn-ghost{border:1px solid var(--hair); color:var(--parchment);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+  /* ===== FAMILIES ===== */
+  .families{
+    padding:2rem clamp(1.25rem,4vw,3rem) 1rem;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--hair);
+    border-top:1px solid var(--hair);
+    border-bottom:1px solid var(--hair);
+  }
+  .family{
+    background:var(--ink);
+    padding:2rem 1.2rem;
+    text-align:center;
+    cursor:pointer;
+    transition:background 0.3s ease;
+  }
+  .family:hover{background:var(--plum);}
+  .family .dot{
+    width:10px; height:10px; border-radius:50%; margin:0 auto 0.9rem;
+  }
+  .family h3{font-size:1.15rem; font-weight:500; margin-bottom:0.35rem;}
+  .family p{font-size:0.8rem; color:var(--muted);}
+  @media (max-width:700px){
+    .families{grid-template-columns:repeat(2,1fr);}
+  }
+
+  /* ===== SHOP ===== */
+  .section{padding:6rem clamp(1.25rem,4vw,3rem);}
+  .sectionHead{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:2.8rem; flex-wrap:wrap; gap:1rem;
+  }
+  .sectionHead h2{font-size:clamp(1.9rem,3.6vw,2.6rem);}
+  .filterRow{
+    display:flex; gap:0.6rem; flex-wrap:wrap;
+  }
+  .filterBtn{
+    font-family:'Space Mono', monospace; font-size:0.72rem;
+    padding:0.45rem 0.95rem; border:1px solid var(--hair); border-radius:100px;
+    color:var(--muted); transition:all 0.25s ease;
+  }
+  .filterBtn.active, .filterBtn:hover{border-color:var(--gold); color:var(--gold);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:1.6rem;
+  }
+  .card{
+    position:relative;
+    background:var(--plum);
+    border:1px solid var(--hair);
+    border-radius:14px;
+    overflow:hidden;
+    transition:transform 0.35s ease, border-color 0.35s ease;
+  }
+  .card:hover{transform:translateY(-6px); border-color:var(--hair);}
+  .cardArt{
+    position:relative;
+    height:190px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .cardArt .glow{
+    position:absolute; width:140%; height:140%;
+    border-radius:50%; filter:blur(40px); opacity:0.65;
+    transition:opacity 0.4s ease, transform 0.4s ease;
+  }
+  .card:hover .cardArt .glow{opacity:0.9; transform:scale(1.1);}
+  .cardArt .vessel{
+    position:relative; z-index:1;
+    width:56px; height:76px;
+    background:linear-gradient(160deg, rgba(244,236,230,0.9), rgba(244,236,230,0.55));
+    border-radius:6px 6px 14px 14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35);
+  }
+  .cardArt .vessel::before{
+    content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%);
+    width:14px; height:14px; border-radius:3px; background:var(--ink);
+  }
+  .cardBody{padding:1.3rem 1.4rem 1.5rem;}
+  .cardTag{font-family:'Space Mono', monospace; font-size:0.65rem; letter-spacing:0.14em; text-transform:uppercase; margin-bottom:0.5rem;}
+  .cardBody h3{font-size:1.15rem; font-weight:500; margin-bottom:0.35rem;}
+  .cardBody .notes{font-size:0.82rem; color:var(--muted); margin-bottom:1.1rem; line-height:1.5;}
+  .cardFoot{display:flex; align-items:center; justify-content:space-between;}
+  .price{font-family:'Space Mono', monospace; font-size:0.95rem; color:var(--parchment);}
+  .addBtn{
+    font-family:'Space Mono', monospace; font-size:0.7rem;
+    border:1px solid var(--hair); padding:0.5rem 0.9rem; border-radius:100px;
+    transition:all 0.25s ease;
+  }
+  .addBtn:hover{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+  .addBtn.added{background:var(--sage); border-color:var(--sage); color:var(--ink);}
+
+  /* ===== STORY ===== */
+  .story{
+    display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:center;
+  }
+  .storyArt{
+    position:relative; height:340px; border-radius:18px; overflow:hidden;
+    background:radial-gradient(circle at 30% 30%, var(--rose), transparent 60%),
+               radial-gradient(circle at 70% 70%, var(--gold), transparent 60%),
+               var(--plum);
+  }
+  .storyArt::after{
+    content:'M'; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-style:italic; font-size:9rem; color:rgba(244,236,230,0.08);
+  }
+  .story h2{font-size:clamp(1.9rem,3.6vw,2.6rem); margin-bottom:1.2rem;}
+  .story p{color:var(--muted); line-height:1.75; margin-bottom:1.1rem; font-size:0.98rem;}
+  @media (max-width:800px){
+    .story{grid-template-columns:1fr;}
+    .storyArt{height:220px;}
+  }
+
+  /* ===== NEWSLETTER / FOOTER ===== */
+  .newsletter{
+    text-align:center; padding:5rem 1.5rem;
+    border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+  }
+  .newsletter h2{font-size:clamp(1.8rem,3.4vw,2.4rem); margin-bottom:0.8rem;}
+  .newsletter p{color:var(--muted); margin-bottom:2rem;}
+  .nlForm{
+    display:flex; max-width:420px; margin:0 auto; gap:0.6rem; flex-wrap:wrap; justify-content:center;
+  }
+  .nlForm input{
+    flex:1; min-width:200px;
+    background:transparent; border:1px solid var(--hair); border-radius:100px;
+    padding:0.85rem 1.3rem; color:var(--parchment); font-family:'Work Sans', sans-serif; font-size:0.9rem;
+  }
+  .nlForm input:focus{outline:none; border-color:var(--gold);}
+  .nlForm input::placeholder{color:var(--muted);}
+
+  footer{
+    padding:3rem clamp(1.25rem,4vw,3rem) 2.2rem;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:1.5rem;
+    font-size:0.78rem; color:var(--muted);
+  }
+  footer .fLogo{font-family:'Fraunces', serif; font-style:italic; color:var(--parchment); font-size:1.05rem; margin-bottom:0.4rem;}
+
+  /* ===== CART DRAWER ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.5);
+    opacity:0; pointer-events:none; transition:opacity 0.35s ease; z-index:90;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:min(400px, 92vw);
+    background:var(--plum-2); z-index:100;
+    transform:translateX(100%); transition:transform 0.4s cubic-bezier(.65,0,.35,1);
+    display:flex; flex-direction:column;
+    border-left:1px solid var(--hair);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawerHead{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:1.4rem 1.5rem; border-bottom:1px solid var(--hair);
+  }
+  .drawerHead h3{font-size:1.2rem;}
+  .closeBtn{font-size:1.4rem; line-height:1;}
+  .drawerItems{flex:1; overflow-y:auto; padding:1rem 1.5rem;}
+  .empty{color:var(--muted); font-size:0.9rem; padding:2rem 0; text-align:center;}
+  .dItem{
+    display:flex; gap:0.9rem; padding:1rem 0; border-bottom:1px solid var(--hair);
+  }
+  .dItem .dGlow{
+    width:52px; height:52px; border-radius:10px; flex-shrink:0;
+  }
+  .dItem .dInfo{flex:1;}
+  .dItem .dInfo h4{font-size:0.92rem; font-weight:500; margin-bottom:0.2rem;}
+  .dItem .dInfo .dPrice{font-family:'Space Mono', monospace; font-size:0.8rem; color:var(--muted);}
+  .dItem .dRemove{font-size:0.72rem; color:var(--rose); margin-top:0.4rem; text-decoration:underline;}
+  .drawerFoot{padding:1.4rem 1.5rem; border-top:1px solid var(--hair);}
+  .subtotalRow{display:flex; justify-content:space-between; margin-bottom:1rem; font-family:'Space Mono', monospace; font-size:0.9rem;}
+  .checkoutBtn{
+    width:100%; background:var(--gold); color:var(--ink); font-weight:700;
+    padding:1rem; border-radius:100px; font-family:'Space Mono', monospace; font-size:0.85rem;
+    transition:background 0.3s ease;
+  }
+  .checkoutBtn:hover{background:var(--parchment);}
+
+  ::selection{background:var(--gold); color:var(--ink);}
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Meco's <span>Aura</span></div>
+  <nav>
+    <ul>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#join">Journal</a></li>
+    </ul>
+  </nav>
+  <div class="navRight">
+    <button class="cartBtn" id="cartToggle">
+      Cart <span class="cartCount" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="auraField">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+  <div class="hero-inner">
+    <p class="eyebrow">Small-batch scent studio</p>
+    <h1>Wear the room<br>you wish you were in — <em>your aura</em>, bottled.</h1>
+    <p>Perfume oils, candles, and mists poured in small batches around four scent families. No two rooms need to smell the same, and neither do you.</p>
+    <div class="heroCtas">
+      <a href="#shop" class="btn btn-primary">Shop the collection</a>
+      <a href="#story" class="btn btn-ghost">Our story</a>
+    </div>
+  </div>
+</section>
+
+<div class="families">
+  <div class="family" data-filter="bloom">
+    <div class="dot" style="background:var(--rose)"></div>
+    <h3>Bloom</h3>
+    <p>Floral, soft, unguarded</p>
+  </div>
+  <div class="family" data-filter="ember">
+    <div class="dot" style="background:var(--gold)"></div>
+    <h3>Ember</h3>
+    <p>Smoked, woody, low light</p>
+  </div>
+  <div class="family" data-filter="mist">
+    <div class="dot" style="background:var(--sage)"></div>
+    <h3>Mist</h3>
+    <p>Fresh, aquatic, early morning</p>
+  </div>
+  <div class="family" data-filter="root">
+    <div class="dot" style="background:var(--copper)"></div>
+    <h3>Root</h3>
+    <p>Earthy, spiced, grounded</p>
+  </div>
+</div>
+
+<section class="section" id="shop">
+  <div class="sectionHead">
+    <h2>Find your aura</h2>
+    <div class="filterRow" id="filterRow">
+      <button class="filterBtn active" data-filter="all">All</button>
+      <button class="filterBtn" data-filter="bloom">Bloom</button>
+      <button class="filterBtn" data-filter="ember">Ember</button>
+      <button class="filterBtn" data-filter="mist">Mist</button>
+      <button class="filterBtn" data-filter="root">Root</button>
+    </div>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="section story" id="story">
+  <div class="storyArt"></div>
+  <div>
+    <p class="eyebrow">How it started</p>
+    <h2>Poured in a one-room studio, one scent family at a time.</h2>
+    <p>Meco's Aura began with a single candle, poured on a kitchen stove because nothing on the shelf smelled like anywhere she'd actually been. Every formula since has started the same way: a place, a memory, a mood to bottle rather than a trend to chase.</p>
+    <p>Each piece is hand-poured or hand-blended in small batches, tested on skin and in real rooms before it earns a name. If a scent doesn't hold up after the fifth wear, it doesn't go on the shelf.</p>
+    <a href="#shop" class="btn btn-ghost">Browse the studio</a>
+  </div>
+</section>
+
+<section class="newsletter" id="join">
+  <p class="eyebrow">Journal</p>
+  <h2>First pour, first told.</h2>
+  <p>New scent families and small-batch drops land here before anywhere else.</p>
+  <form class="nlForm" id="nlForm">
+    <input type="email" placeholder="you@email.com" required>
+    <button class="btn btn-primary" type="submit">Join the list</button>
+  </form>
+</section>
+
+<footer>
+  <div>
+    <div class="fLogo">Meco's Aura</div>
+    <p>Hand-poured scent, in four families.</p>
+  </div>
+  <div>&copy; 2026 Meco's Aura. All formulas final.</div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawerHead">
+    <h3>Your bag</h3>
+    <button class="closeBtn" id="closeDrawer">&times;</button>
+  </div>
+  <div class="drawerItems" id="drawerItems"></div>
+  <div class="drawerFoot">
+    <div class="subtotalRow"><span>Subtotal</span><span id="subtotal">$0</span></div>
+    <button class="checkoutBtn" id="checkoutBtn">Checkout</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {id:1, name:"Wild Peony Perfume Oil", family:"bloom", notes:"Peony, white musk, pink pepper", price:38, color:"var(--rose)"},
+  {id:2, name:"Jasmine Veil Candle", family:"bloom", notes:"Night jasmine, tuberose, beeswax", price:32, color:"var(--rose)"},
+  {id:3, name:"Smoked Oud Candle", family:"ember", notes:"Oud, birch tar, dried rose", price:36, color:"var(--gold)"},
+  {id:4, name:"Amber & Leather Oil", family:"ember", notes:"Amber resin, leather accord, clove", price:42, color:"var(--gold)"},
+  {id:5, name:"Sea Fig Room Mist", family:"mist", notes:"Fig leaf, sea salt, driftwood", price:24, color:"var(--sage)"},
+  {id:6, name:"Rain-Washed Linen Candle", family:"mist", notes:"Ozonic accord, cotton, white tea", price:30, color:"var(--sage)"},
+  {id:7, name:"Clove & Cedar Oil", family:"root", notes:"Clove bud, cedarwood, warm vanilla", price:40, color:"var(--copper)"},
+  {id:8, name:"Ginger Root Incense", family:"root", notes:"Ginger, sandalwood, black pepper — 20 sticks", price:22, color:"var(--copper)"},
+];
+
+let cart = [];
+let activeFilter = "all";
+
+const grid = document.getElementById('productGrid');
+const drawerItems = document.getElementById('drawerItems');
+const cartCount = document.getElementById('cartCount');
+const subtotalEl = document.getElementById('subtotal');
+
+function renderGrid(){
+  grid.innerHTML = "";
+  const items = activeFilter === "all" ? products : products.filter(p => p.family === activeFilter);
+  items.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="cardArt">
+        <div class="glow" style="background:${p.color}"></div>
+        <div class="vessel"></div>
+      </div>
+      <div class="cardBody">
+        <div class="cardTag" style="color:${p.color}">${p.family}</div>
+        <h3>${p.name}</h3>
+        <p class="notes">${p.notes}</p>
+        <div class="cardFoot">
+          <span class="price">$${p.price}</span>
+          <button class="addBtn" data-id="${p.id}">Add to bag</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  document.querySelectorAll('.addBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.id);
+      addToCart(id);
+      btn.textContent = "Added";
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = "Add to bag";
+        btn.classList.remove('added');
+      }, 900);
+    });
+  });
+}
+
+function addToCart(id){
+  const existing = cart.find(i => i.id === id);
+  if(existing){ existing.qty += 1; }
+  else { const p = products.find(p => p.id === id); cart.push({...p, qty:1}); }
+  renderCart();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(i => i.id !== id);
+  renderCart();
+}
+
+function renderCart(){
+  const totalQty = cart.reduce((s,i) => s + i.qty, 0);
+  cartCount.textContent = totalQty;
+
+  if(cart.length === 0){
+    drawerItems.innerHTML = `<div class="empty">Your bag is empty. Every good room starts with one scent.</div>`;
+  } else {
+    drawerItems.innerHTML = cart.map(i => `
+      <div class="dItem">
+        <div class="dGlow" style="background:${i.color}; filter:blur(6px); opacity:0.8;"></div>
+        <div class="dInfo">
+          <h4>${i.name} ${i.qty > 1 ? '× ' + i.qty : ''}</h4>
+          <div class="dPrice">$${i.price * i.qty}</div>
+          <div class="dRemove" data-id="${i.id}">Remove</div>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('.dRemove').forEach(el => {
+      el.addEventListener('click', () => removeFromCart(parseInt(el.dataset.id)));
+    });
+  }
+
+  const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  subtotalEl.textContent = `$${subtotal}`;
+}
+
+document.getElementById('filterRow').addEventListener('click', (e) => {
+  const btn = e.target.closest('.filterBtn');
+  if(!btn) return;
+  activeFilter = btn.dataset.filter;
+  document.querySelectorAll('.filterBtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderGrid();
+});
+
+document.querySelectorAll('.family').forEach(f => {
+  f.addEventListener('click', () => {
+    const filter = f.dataset.filter;
+    activeFilter = filter;
+    document.querySelectorAll('.filterBtn').forEach(b => {
+      b.classList.toggle('active', b.dataset.filter === filter);
+    });
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+    renderGrid();
+  });
+});
+
+const overlay = document.getElementById('overlay');
+const drawer = document.getElementById('drawer');
+function openDrawer(){ overlay.classList.add('open'); drawer.classList.add('open'); }
+function closeDrawer(){ overlay.classList.remove('open'); drawer.classList.remove('open'); }
+document.getElementById('cartToggle').addEventListener('click', openDrawer);
+document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if(cart.length === 0) return;
+  alert("This is a demo storefront — checkout isn't connected yet.");
+});
+
+document.getElementById('nlForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  e.target.querySelector('input').value = '';
+  const btn = e.target.querySelector('button');
+  const orig = btn.textContent;
+  btn.textContent = "Joined!";
+  setTimeout(() => btn.textContent = orig, 1600);
+});
+
+renderGrid();
+renderCart();
+</script>
+
+</body>
+</html>
